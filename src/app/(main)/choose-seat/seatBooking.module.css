@@ -1,0 +1,882 @@
+.page {
+  min-height: calc(100vh - var(--site-header-height));
+  padding: 38px 24px 110px;
+  color: #10251f;
+}
+
+.container {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  color: #65736b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.backLink:hover {
+  color: #10251f;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: #77847c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.pageHeader h1 {
+  margin-top: 8px;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+.intro {
+  margin-top: 9px;
+  color: #6f7d74;
+  font-size: 14px;
+}
+
+.availability {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid #a8d7b6;
+  border-radius: 999px;
+  background: #e8f7ed;
+  color: #175c35;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.availability span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #21834a;
+}
+
+.stepBadge {
+  padding: 9px 12px;
+  border: 1px solid rgba(16, 37, 31, 0.12);
+  color: #64736b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.stepBadge span {
+  color: #91a16b;
+}
+
+.routeCard {
+  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding: 21px 24px;
+  border: 1px solid rgba(16, 37, 31, 0.1);
+  background: #fff;
+}
+
+.departureCard {
+  margin-bottom: 22px;
+}
+
+.departureForm,
+.departureConfirmation {
+  border: 1px solid rgba(16, 37, 31, 0.1);
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(16, 37, 31, 0.04);
+}
+
+.departureForm {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+}
+
+.departureFormHeading,
+.departureConfirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.departureStep {
+  color: #758b57;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.departureFormHeading h2 {
+  margin-top: 8px;
+  color: #10251f;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.departureFormHeading > p {
+  max-width: 250px;
+  color: #78857d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.departureFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.departureField {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  color: #344a3c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.departureField input,
+.departureField select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid rgba(16, 37, 31, 0.18);
+  border-radius: 3px;
+  background: #fff;
+  color: #10251f;
+  font-size: 13px;
+}
+
+.departureField input:focus-visible,
+.departureField select:focus-visible {
+  outline: 3px solid rgba(144, 183, 75, 0.4);
+  outline-offset: 2px;
+}
+
+.departureField input[aria-invalid="true"],
+.departureField select[aria-invalid="true"] {
+  border-color: #b94a48;
+}
+
+.departureField small {
+  color: #879189;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.departureError {
+  margin-top: -10px;
+  color: #a55035;
+  font-size: 11px;
+}
+
+.scheduleButton {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  justify-self: start;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background: #10251f;
+  color: #fff;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.scheduleButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #214b3c;
+}
+
+.scheduleButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.scheduleButton:focus-visible,
+.changeDepartureButton:focus-visible {
+  outline: 3px solid #90b74b;
+  outline-offset: 3px;
+}
+
+.scheduleButton span {
+  color: #c9f15b;
+  font-size: 15px;
+}
+
+.departureConfirmation {
+  padding: 20px 24px;
+  border-color: #dce8cf;
+  background: #edf4e5;
+}
+
+.departureConfirmation h2 {
+  margin-top: 7px;
+  color: #203d2c;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.departureConfirmation h2 span {
+  color: #809349;
+}
+
+.departureConfirmation p {
+  margin-top: 5px;
+  color: #687b62;
+  font-size: 10px;
+}
+
+.changeDepartureButton {
+  min-height: 38px;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  border: 1px solid rgba(16, 37, 31, 0.16);
+  border-radius: 3px;
+  background: #fff;
+  color: #415b45;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.changeDepartureButton:hover:not(:disabled) {
+  background: #f7f8f3;
+}
+
+.routeCities {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.routeCities div {
+  display: grid;
+  gap: 5px;
+}
+
+.routeCities div span,
+.routeMeta {
+  color: #7a877f;
+  font-size: 10px;
+}
+
+.routeCities div span {
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.routeCities div strong {
+  font-size: 17px;
+}
+
+.routeArrow {
+  color: #819549;
+  font-size: 21px;
+}
+
+.routeMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.routeFare {
+  flex: 0 0 auto;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.routeFare span {
+  display: block;
+  margin-top: 3px;
+  color: #7a877f;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.bookingLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 22px;
+}
+
+.seatCard,
+.summaryCard {
+  border: 1px solid rgba(16, 37, 31, 0.1);
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(16, 37, 31, 0.04);
+}
+
+.seatCard {
+  padding: 24px;
+}
+
+.seatCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.seatCardHeader h2,
+.summaryCard h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.seatCardHeader p {
+  margin-top: 6px;
+  color: #78857d;
+  font-size: 11px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px 13px;
+  color: #65736b;
+  font-size: 10px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border: 1px solid #cbd4c8;
+  border-radius: 4px;
+}
+
+.legendAvailable {
+  border-color: #75bc8b !important;
+  background: #c2f0d0;
+}
+
+.legendSelected {
+  border-color: #10251f !important;
+  background: #10251f;
+}
+
+.legendBooked {
+  border-color: #a66c73 !important;
+  background: repeating-linear-gradient(
+    135deg,
+    #f7dfe1 0,
+    #f7dfe1 3px,
+    #e8bec2 3px,
+    #e8bec2 6px
+  );
+}
+
+.seatMap {
+  display: grid;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.seatRow {
+  display: grid;
+  grid-template-columns: 46px 46px 28px 46px 46px 20px;
+  align-items: center;
+  justify-items: center;
+  gap: 7px;
+}
+
+.aisle {
+  width: 100%;
+  height: 100%;
+}
+
+.emptySeat {
+  width: 46px;
+  height: 43px;
+}
+
+.rowNumber {
+  justify-self: end;
+  color: #a1aaa2;
+  font-size: 9px;
+}
+
+.seatMapNote {
+  margin: 17px 0 0;
+  color: #879189;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.seatLimitMessage {
+  margin-top: 10px;
+  color: #a55035;
+  font-size: 12px;
+  text-align: center;
+}
+
+.summaryCard {
+  position: sticky;
+  top: 96px;
+  padding: 24px;
+}
+
+.summaryCard h2 {
+  margin-top: 8px;
+  font-size: 21px;
+}
+
+.summaryRoute {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 23px;
+  font-size: 13px;
+}
+
+.summaryRoute span {
+  color: #82964a;
+}
+
+.summaryDate {
+  margin-top: 7px;
+  color: #78857d;
+  font-size: 11px;
+}
+
+.selectedSeatList {
+  min-height: 92px;
+  margin-top: 22px;
+  padding: 15px 0;
+  border-top: 1px solid rgba(16, 37, 31, 0.1);
+  border-bottom: 1px solid rgba(16, 37, 31, 0.1);
+}
+
+.selectedSeatList > span {
+  color: #64736b;
+  font-size: 11px;
+}
+
+.selectedSeatList > span strong {
+  color: #10251f;
+}
+
+.selectPrompt {
+  margin-top: 13px;
+  color: #859088;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ticketForm {
+  display: grid;
+}
+
+.ticketNameField {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.ticketNameField label {
+  color: #344a3c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ticketNameField input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(16, 37, 31, 0.18);
+  border-radius: 3px;
+  background: #fff;
+  color: #10251f;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ticketNameField input:focus-visible {
+  outline: 3px solid rgba(144, 183, 75, 0.45);
+  outline-offset: 2px;
+}
+
+.ticketNameField input[aria-invalid="true"] {
+  border-color: #b94a48;
+}
+
+.ticketNameField > span {
+  color: #879189;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ticketNameField .ticketNameError {
+  color: #a55035;
+  font-size: 11px;
+}
+
+.seatChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.seatChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid #d9e3ce;
+  border-radius: 4px;
+  background: #f3f7ed;
+  color: #35582b;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.seatChip:hover {
+  border-color: #79943c;
+}
+
+.seatChip span {
+  color: #77847c;
+  font-size: 14px;
+}
+
+.priceBreakdown {
+  padding: 15px 0;
+}
+
+.priceBreakdown div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #78857d;
+  font-size: 11px;
+}
+
+.priceBreakdown strong {
+  color: #31483b;
+}
+
+.totalPrice {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0 19px;
+  border-top: 1px solid rgba(16, 37, 31, 0.1);
+}
+
+.totalPrice span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.totalPrice strong {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.paymentButton {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background: #10251f;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.paymentButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #214b3c;
+}
+
+.paymentButton:disabled {
+  background: #a8b0aa;
+  cursor: not-allowed;
+}
+
+.seatChip:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.paymentButton:focus-visible,
+.seatChip:focus-visible,
+.closeButton:focus-visible {
+  outline: 3px solid #90b74b;
+  outline-offset: 3px;
+}
+
+.paymentNote {
+  margin-top: 11px;
+  color: #879189;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.modalBackdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(8, 20, 15, 0.56);
+}
+
+.paymentPreview {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 32px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.paymentPreview h2 {
+  margin-top: 10px;
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+
+.paymentPreview > p:not(.eyebrow) {
+  margin-top: 10px;
+  color: #68766e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.closeButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(16, 37, 31, 0.12);
+  border-radius: 50%;
+  background: #fff;
+  color: #53635a;
+  cursor: pointer;
+  font-size: 21px;
+}
+
+.paymentTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(16, 37, 31, 0.1);
+  border-bottom: 1px solid rgba(16, 37, 31, 0.1);
+}
+
+.paymentTotal span {
+  color: #68766e;
+  font-size: 12px;
+}
+
+.paymentTotal strong {
+  font-size: 22px;
+}
+
+.gatewayNote {
+  margin: 16px 0 !important;
+  padding: 11px 12px;
+  background: #f8f4e8;
+  color: #765d24 !important;
+  font-size: 11px !important;
+}
+
+.paymentPreview .ticketNamePreview {
+  color: #31483b;
+  font-size: 12px;
+}
+
+.ticketNamePreview strong {
+  color: #10251f;
+}
+
+@media (max-width: 900px) {
+  .bookingLayout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 14px;
+  }
+
+  .seatCard,
+  .summaryCard {
+    padding: 18px;
+  }
+
+  .seatCardHeader {
+    flex-direction: column;
+  }
+
+  .legend {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 28px 18px 40px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .departureForm {
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .departureFormHeading,
+  .departureConfirmation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .departureFields {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .scheduleButton {
+    width: 100%;
+  }
+
+  .departureConfirmation {
+    padding: 18px;
+  }
+
+  .routeCard {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: 18px;
+  }
+
+  .routeMeta {
+    flex-basis: 100%;
+    order: 1;
+    grid-column: 1 / -1;
+  }
+
+  .routeFare {
+    align-self: center;
+  }
+
+  .bookingLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryCard {
+    position: static;
+  }
+}
+
+@media (max-width: 430px) {
+  .page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .seatCard,
+  .summaryCard {
+    padding: 15px 12px;
+  }
+
+  .seatRow {
+    grid-template-columns: 39px 39px 20px 39px 39px 16px;
+    gap: 5px;
+  }
+
+  .emptySeat {
+    width: 39px;
+    height: 39px;
+  }
+
+  .seatMap {
+    gap: 8px;
+    padding: 0 2px;
+  }
+
+  .routeCities {
+    gap: 12px;
+  }
+
+  .routeCities div strong {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scheduleButton,
+  .paymentButton,
+  .seatChip {
+    transition: none;
+  }
+}

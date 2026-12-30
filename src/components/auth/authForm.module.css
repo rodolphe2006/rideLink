@@ -1,0 +1,164 @@
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px 72px;
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(201, 241, 91, 0.18), transparent 34%),
+    #f5f5ef;
+}
+
+.card {
+  width: min(100%, 460px);
+  padding: clamp(28px, 6vw, 48px);
+  border: 1px solid rgba(16, 37, 31, 0.1);
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(16, 37, 31, 0.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 42px;
+  color: #10251f;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.brandMark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c9f15b;
+  font-size: 17px;
+}
+
+.brandAccent {
+  font-weight: 400;
+}
+
+.eyebrow {
+  color: #77847c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.card h1 {
+  margin-top: 10px;
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+.description {
+  margin-top: 10px;
+  color: #6f7d74;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  gap: 17px;
+  margin-top: 30px;
+}
+
+.form label {
+  display: grid;
+  gap: 8px;
+  color: #30443a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid #d6ddd7;
+  border-radius: 3px;
+  background: #fff;
+  color: #10251f;
+  font-size: 13px;
+}
+
+.form input::placeholder {
+  color: #98a29c;
+  font-weight: 400;
+}
+
+.form input:focus {
+  border-color: #79943c;
+}
+
+.forgotLink {
+  margin-top: -6px;
+  text-align: right;
+}
+
+.forgotLink a,
+.switchPrompt a {
+  color: #315d3b;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 3px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 3px;
+  background: #10251f;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  background: #214b3c;
+}
+
+.submitButton span {
+  font-size: 17px;
+}
+
+.message {
+  margin-top: 16px;
+  padding: 11px 12px;
+  border: 1px solid #dce5d2;
+  background: #f5f8ee;
+  color: #405d32;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.switchPrompt {
+  margin-top: 24px;
+  color: #68766e;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submitButton {
+    transition: none;
+  }
+}

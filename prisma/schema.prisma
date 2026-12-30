@@ -1,0 +1,123 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
+}
+
+enum DisplayCurrency {
+    USD
+    UGX
+    EUR
+    KES
+    RWF
+}
+
+enum TripStatus {
+    AVAILABLE
+    FULL
+    CANCELLED
+}
+
+enum DepartureTime {
+    SEVEN_PM
+    TEN_PM
+}
+
+enum ReservationStatus {
+    PENDING
+    CONFIRMED
+    CANCELLED
+}
+
+enum UserRole {
+    ADMIN
+    EMPLOYEE
+    USER
+}
+
+model Trip {
+    id                 String @id @default(cuid())
+    from               String @db.VarChar(100)
+    to                 String @db.VarChar(100)
+    destinationCountry String @db.VarChar(100)
+
+    estimatedDuration Int
+    image             String
+    fare              Decimal
+    displayCurrency   DisplayCurrency
+    status            TripStatus
+    availableSeats    Int
+    totalSeats        Int
+    createdAt         DateTime        @default(now())
+    updatedAt         DateTime        @updatedAt
+    reservations      Reservation[]
+}
+
+model Reservation {
+    id             String @id @unique @default(cuid())
+    passengerName  String @db.VarChar(100)
+    passengerPhone String @db.VarChar(20)
+
+    seatNumber    String
+    amount        Decimal           @db.Decimal(10, 2)
+    departureTime DepartureTime
+    departureDate String
+    status        ReservationStatus @default(PENDING)
+    trip          Trip              @relation(fields: [tripId], references: [id])
+    tripId        String
+    createdby     String
+    createdAt     DateTime          @default(now())
+    updatedAt     DateTime          @updatedAt
+
+    seatId String?
+
+    @@unique([tripId, seatNumber, departureDate, departureTime])
+    @@index([tripId])
+}
+
+model User {
+    id          String @id @default(cuid())
+    firstName   String
+    secondName  String
+    phoneNumber String
+    mail        String @unique
+
+    passwordHash String
+    salt         String
+
+    role      UserRole @default(USER)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    sessions    Session[]
+    invitations Invitation[]
+}
+
+model Session {
+    id String @id @default(cuid())
+
+    token  String @unique
+    userId String
+    user   User   @relation(fields: [userId], references: [id])
+
+    expiresAt DateTime
+    createdAt DateTime @default(now())
+}
+
+model Invitation {
+    id    String @id @default(cuid())
+    email String @unique
+
+    role   UserRole @default(EMPLOYEE)
+    token  String   @unique
+    userId String
+
+    invitedBy User @relation(fields: [userId], references: [id])
+
+    usedAt    DateTime?
+    expiresAt DateTime
+    createdAt DateTime  @default(now())
+}

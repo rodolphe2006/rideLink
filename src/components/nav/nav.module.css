@@ -1,0 +1,435 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(16, 37, 31, 0.1);
+  background: rgba(245, 245, 239, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.navbar {
+  width: min(100% - 64px, 1280px);
+  min-height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #10251f;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.brandMark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c9f15b;
+  font-size: 18px;
+  letter-spacing: -1px;
+}
+
+.brandAccent {
+  font-weight: 400;
+}
+
+.navigation,
+.navLinks {
+  display: flex;
+  align-items: center;
+}
+
+.accountActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 32px;
+}
+
+.authStatusFallback {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+
+.createAccountButton {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid rgba(16, 37, 31, 0.18);
+  color: #10251f;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.profile {
+  position: relative;
+}
+
+.profileButton {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(16, 37, 31, 0.18);
+  border-radius: 50%;
+  background: #c9f15b;
+  color: #10251f;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.profileButton:hover,
+.profile:focus-within .profileButton {
+  background: #bce34d;
+  box-shadow: 0 0 0 3px rgba(121, 148, 60, 0.18);
+}
+
+.profileButton:focus-visible {
+  outline: 3px solid #79943c;
+  outline-offset: 3px;
+}
+
+.profileMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 30;
+  min-width: 176px;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid rgba(16, 37, 31, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(8, 20, 15, 0.14);
+  color: #10251f;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    visibility 140ms ease;
+  visibility: hidden;
+}
+
+.profile:hover .profileMenu,
+.profile:focus-within .profileMenu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.profileMenu span {
+  color: #68766e;
+  font-size: 11px;
+}
+
+.profileMenu form {
+  margin-top: 5px;
+}
+
+.logoutButton {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #f0dfdc;
+  border-radius: 7px;
+  background: #fff8f6;
+  color: #9a4037;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.logoutButton:hover {
+  border-color: #e4c6c1;
+  background: #fff0ed;
+}
+
+.logoutButton:focus-visible {
+  outline: 3px solid rgba(160, 61, 50, 0.25);
+  outline-offset: 2px;
+}
+
+.signInButton {
+  color: #596961;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adminDashboardLink {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid rgba(16, 37, 31, 0.14);
+  color: #415b45;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.adminDashboardLink:hover {
+  border-color: #9baa87;
+  background: #e8eee1;
+}
+
+.adminDashboardLink span {
+  color: #81964a;
+  font-size: 14px;
+}
+
+.signInButton:hover {
+  color: #10251f;
+}
+
+.createAccountButton:hover {
+  border-color: #9baa87;
+  background: #e8eee1;
+}
+
+.navigation {
+  margin-left: auto;
+  gap: 42px;
+}
+
+.navLinks {
+  gap: 34px;
+}
+
+.navLinks a {
+  position: relative;
+  padding: 10px 0;
+  color: #596961;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.navLinks a::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  background: #10251f;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.navLinks a:hover {
+  color: #10251f;
+}
+
+.navLinks a:hover::after {
+  transform: scaleX(1);
+}
+
+.navCta {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 17px;
+  border-radius: 3px;
+  background: #10251f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.navCta:hover {
+  transform: translateY(-2px);
+  background: #214b3c;
+}
+
+.navCta span {
+  font-size: 16px;
+  transition: transform 180ms ease;
+}
+
+.navCta:hover span {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    width: calc(100% - 32px);
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+    padding: 12px 0;
+  }
+
+  .accountActions {
+    justify-self: end;
+    gap: 8px;
+    grid-column: 2;
+    margin-left: 0;
+  }
+
+  .navigation {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 16px;
+    margin-left: 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(16, 37, 31, 0.1);
+  }
+
+  .navLinks {
+    gap: 24px;
+  }
+
+  .navCta {
+    min-height: 42px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    width: calc(100% - 24px);
+    row-gap: 8px;
+    padding: 10px 0;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 18px;
+  }
+
+  .brandMark {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .createAccountButton {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .adminDashboardLink {
+    min-height: 38px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .profileButton,
+  .authStatusFallback {
+    width: 38px;
+    height: 38px;
+  }
+
+  .profileButton {
+    font-size: 14px;
+  }
+
+  .navigation {
+    gap: 10px;
+    padding-top: 8px;
+  }
+
+  .navLinks {
+    gap: 18px;
+  }
+
+  .navLinks a {
+    font-size: 12px;
+  }
+
+  .navCta {
+    min-height: 38px;
+    gap: 7px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar {
+    width: calc(100% - 20px);
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 16px;
+  }
+
+  .brandMark {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .accountActions {
+    gap: 6px;
+  }
+
+  .signInButton {
+    font-size: 11px;
+  }
+
+  .createAccountButton {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .adminDashboardLink {
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 9px;
+  }
+
+  .navLinks {
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLinks a,
+  .navLinks a::after,
+  .navCta,
+  .navCta span,
+  .adminDashboardLink,
+  .createAccountButton {
+    transition: none;
+  }
+}

@@ -1,0 +1,254 @@
+.tripsSection {
+  width: min(100% - 48px, 1200px);
+  margin: 0 auto;
+  padding: 72px 0 96px;
+  color: #10251f;
+}
+
+.tripsHeader {
+  margin-bottom: 30px;
+}
+
+.tripsEyebrow,
+.tripLabel {
+  color: #748276;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.tripsHeader h2 {
+  margin-top: 10px;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -1.7px;
+}
+
+.tripsIntro {
+  margin-top: 9px;
+  color: #6e7c76;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tripsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.tripCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(16, 37, 31, 0.1);
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(16, 37, 31, 0.04);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.tripCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(16, 37, 31, 0.11);
+}
+
+.tripCard:focus-within {
+  outline: 2px solid #79943c;
+  outline-offset: 3px;
+}
+
+.tripLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tripImage {
+  position: relative;
+  min-height: 200px;
+  background-color: #dce3d6;
+  background-position: center;
+  background-size: cover;
+}
+
+.tripImage::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(16, 37, 31, 0.45));
+  content: "";
+}
+
+.tripTag {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 7px 10px;
+  background: rgba(245, 245, 239, 0.95);
+  color: #31483b;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tripDetails {
+  padding: 20px;
+}
+
+.tripLabel {
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  text-transform: none;
+}
+
+.tripLabel span {
+  padding: 0 4px;
+  color: #79943c;
+}
+
+.tripDetails h3 {
+  margin-top: 9px;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.tripSchedule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+  border: 1px solid rgba(16, 37, 31, 0.1);
+  background: #f7f8f3;
+}
+
+.scheduleItem {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 12px;
+}
+
+.scheduleItem + .scheduleItem {
+  border-left: 1px solid rgba(16, 37, 31, 0.1);
+}
+
+.scheduleLabel {
+  color: #78857d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.departureTime {
+  color: #10251f;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.departureDate,
+.durationHint {
+  color: #6e7c76;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.duration {
+  color: #10251f;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.tripFooter {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(16, 37, 31, 0.1);
+}
+
+.tripFooter > div {
+  display: grid;
+  gap: 5px;
+}
+
+.tripCurrencyLabel,
+.tripSeats {
+  color: #78857d;
+  font-size: 10px;
+}
+
+.tripFooter strong {
+  font-size: 18px;
+}
+
+.tripSeats {
+  text-align: right;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: center;
+  padding: 52px 24px;
+  border: 1px solid rgba(16, 37, 31, 0.1);
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(201, 241, 91, 0.15), transparent 55%),
+    #fff;
+  text-align: center;
+}
+
+.emptyIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf3e6;
+  color: #587342;
+  font-size: 20px;
+}
+
+.emptyState h3 {
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+.emptyState p {
+  max-width: 360px;
+  margin-top: 8px;
+  color: #6e7c76;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .tripsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .tripsSection {
+    width: min(100% - 36px, 420px);
+    padding: 52px 0 68px;
+  }
+
+  .tripsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tripImage {
+    min-height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tripCard {
+    transition: none;
+  }
+}

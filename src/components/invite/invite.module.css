@@ -1,0 +1,369 @@
+.invitePage {
+  min-height: calc(100vh - var(--site-header-height));
+
+  display: grid;
+  place-items: center;
+
+  padding: 32px;
+}
+
+.inviteCard {
+  width: min(100%, 480px);
+
+  padding: 32px;
+
+  background: rgba(255, 255, 255, 0.45);
+
+  border: 1px solid rgba(16, 37, 31, 0.12);
+
+  border-radius: 28px;
+
+  backdrop-filter: blur(10px);
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: rgba(16, 37, 31, 0.55);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+.header h1 {
+  margin-top: 10px;
+
+  font-size: 34px;
+
+  letter-spacing: -0.05em;
+}
+
+.header p:last-child {
+  margin-top: 12px;
+
+  color: rgba(16, 37, 31, 0.65);
+
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.form label {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.form input {
+  height: 48px;
+
+  padding: 0 16px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(16, 37, 31, 0.15);
+
+  background: #f5f5ef;
+
+  color: #10251f;
+
+  outline: none;
+}
+
+.form input::placeholder {
+  color: rgba(16, 37, 31, 0.4);
+}
+
+.form input:focus {
+  border-color: #83a84a;
+
+  box-shadow: 0 0 0 3px rgba(131, 168, 74, 0.2);
+}
+
+.continueButton {
+  margin-top: 10px;
+
+  height: 50px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background: #10251f;
+
+  color: #f5f5ef;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.continueButton:hover {
+  background: #18382f;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   CONFIRMATION MODAL
+========================= */
+
+
+.overlay {
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:50;
+
+
+  display:grid;
+
+  place-items:center;
+
+
+  padding:24px;
+
+
+  background:rgba(16,37,31,.55);
+
+  backdrop-filter:blur(8px);
+
+}
+
+
+
+.modal {
+
+  width:min(100%,420px);
+
+
+  padding:32px;
+
+
+  background:#f5f5ef;
+
+
+  border-radius:28px;
+
+
+  border:1px solid rgba(255,255,255,.4);
+
+
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.25);
+
+
+  animation:modalIn .2s ease;
+}
+
+
+
+.modalIcon {
+
+  width:54px;
+  height:54px;
+
+
+  display:grid;
+
+  place-items:center;
+
+
+  border-radius:50%;
+
+
+  background:#c9f15b;
+
+
+  color:#10251f;
+
+
+  font-size:24px;
+
+
+  margin-bottom:22px;
+}
+
+
+
+.modalContent h2 {
+
+  margin-top:10px;
+
+
+  font-size:28px;
+
+  letter-spacing:-.04em;
+}
+
+
+
+.modalContent p:not(.eyebrow) {
+
+  margin-top:12px;
+
+
+  color:rgba(16,37,31,.65);
+
+  line-height:1.5;
+}
+
+
+
+.email {
+
+  display:block;
+
+
+  margin-top:14px;
+
+
+  padding:12px 14px;
+
+
+  background:rgba(16,37,31,.07);
+
+
+  border-radius:12px;
+
+
+  word-break:break-word;
+}
+
+
+
+.modalActions {
+
+  display:flex;
+
+
+  gap:12px;
+
+
+  margin-top:30px;
+}
+
+
+
+.modalActions button {
+
+  flex:1;
+
+
+  height:46px;
+
+
+  border-radius:999px;
+
+
+  cursor:pointer;
+
+
+  font-weight:700;
+}
+
+
+
+.cancelButton {
+
+  background:transparent;
+
+
+  border:1px solid rgba(16,37,31,.2);
+
+
+  color:#10251f;
+}
+
+
+
+.cancelButton:hover {
+
+  background:rgba(16,37,31,.06);
+}
+
+
+
+.confirmButton {
+
+  border:none;
+
+
+  background:#10251f;
+
+
+  color:#f5f5ef;
+}
+
+
+
+.confirmButton:hover {
+
+  background:#18382f;
+}
+
+
+
+@keyframes modalIn {
+
+  from {
+
+    opacity:0;
+
+    transform:translateY(10px) scale(.97);
+
+  }
+
+
+  to {
+
+    opacity:1;
+
+    transform:translateY(0) scale(1);
+
+  }
+
+}
+
+
+
+@media(max-width:480px){
+
+  .modal {
+
+    padding:24px;
+
+    border-radius:22px;
+
+  }
+
+
+  .modalActions {
+
+    flex-direction:column-reverse;
+
+  }
+
+}

@@ -1,0 +1,132 @@
+.seat {
+  position: relative;
+  width: 46px;
+  height: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 3px 4px 2px;
+  border: 0;
+  border-radius: 7px;
+  background: #c9d2cc;
+  color: #174b35;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.seatBack {
+  min-height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(14, 53, 35, 0.28);
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(145deg, #edfff2, #c2f0d0);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 2px 0 rgba(18, 83, 49, 0.45);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.seatNumber {
+  line-height: 1;
+}
+
+.seatBase {
+  width: 74%;
+  height: 3px;
+  align-self: center;
+  border-radius: 0 0 4px 4px;
+  background: #174b35;
+}
+
+.seat:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #8db99a;
+  box-shadow: 0 3px 7px rgba(16, 37, 31, 0.18);
+}
+
+.seat:disabled:not(.booked) {
+  cursor: not-allowed;
+}
+
+.seat:focus-visible {
+  outline: 3px solid #90b74b;
+  outline-offset: 3px;
+}
+
+.booked {
+  background: #d7d9de;
+  color: #4a2026;
+  cursor: not-allowed;
+}
+
+.booked .seatBack {
+  border-color: #8e6269;
+  background: repeating-linear-gradient(
+    135deg,
+    #f7dfe1 0,
+    #f7dfe1 5px,
+    #e8bec2 5px,
+    #e8bec2 9px
+  );
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 2px 0 #78444b;
+  text-decoration: line-through;
+}
+
+.booked .seatBase {
+  background: #78444b;
+}
+
+.booked:hover {
+  background: #d7d9de;
+  box-shadow: none;
+  transform: none;
+}
+
+.selected {
+  background: #10251f;
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(16, 37, 31, 0.28);
+}
+
+.selected .seatBack {
+  border-color: #10251f;
+  background: linear-gradient(145deg, #365b48, #173b2c);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.17),
+    0 2px 0 #0b1913;
+  color: #fff;
+}
+
+.selected .seatBase {
+  background: #c9f15b;
+}
+
+@media (max-width: 430px) {
+  .seat {
+    width: 39px;
+    height: 41px;
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+
+  .seatBack {
+    min-height: 28px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seat {
+    transition: none;
+  }
+}

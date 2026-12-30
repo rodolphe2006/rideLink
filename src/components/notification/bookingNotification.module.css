@@ -1,0 +1,152 @@
+.notification {
+  position: fixed;
+  z-index: 100;
+  right: 24px;
+  bottom: 24px;
+  width: min(420px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(16, 37, 31, 0.12);
+  border-top: 3px solid #81964a;
+  border-radius: 5px;
+  background: #fff;
+  color: #10251f;
+  box-shadow: 0 18px 55px rgba(8, 20, 15, 0.2);
+  animation: notificationEnter 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pending {
+  border-top-color: #81964a;
+}
+
+.success {
+  border-top-color: #21834a;
+}
+
+.error {
+  border-top-color: #a55035;
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f7ed;
+  color: #175c35;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.success .icon {
+  background: #e8f7ed;
+  color: #175c35;
+  animation: successPop 420ms cubic-bezier(0.2, 1.5, 0.5, 1) both;
+}
+
+.error .icon {
+  background: #fff0ec;
+  color: #a55035;
+}
+
+.pending .icon {
+  border: 3px solid #dfe8d4;
+  border-top-color: #547649;
+  background: transparent;
+  animation: notificationSpin 800ms linear infinite;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.copy p {
+  margin-top: 4px;
+  color: #68766e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dismiss {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #77847c;
+  cursor: pointer;
+  font-size: 20px;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.dismiss:hover {
+  background: #f0f3ed;
+  color: #10251f;
+}
+
+.dismiss:focus-visible {
+  outline: 3px solid #90b74b;
+  outline-offset: 2px;
+}
+
+@keyframes notificationEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes notificationSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes successPop {
+  from {
+    transform: scale(0.65);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 520px) {
+  .notification {
+    right: 16px;
+    bottom: 16px;
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification,
+  .pending .icon,
+  .success .icon {
+    animation: none;
+  }
+
+  .dismiss {
+    transition: none;
+  }
+}
